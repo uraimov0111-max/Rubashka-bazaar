@@ -1,7 +1,7 @@
 import {randomBytes,scrypt} from "node:crypto";
 import {promisify} from "node:util";
 const derive=promisify(scrypt);
-// Public, fixed credentials for the explicitly enabled local demo, never production.
+// Fixed credentials for the explicitly enabled demo environments.
 export const demoAccounts=[
   {login:"admin",password:"Admin123!",role:"SUPER_ADMIN",name:"Demo administrator"},
   {login:"moderator",password:"Moderator123!",role:"MODERATOR",name:"Demo moderator"},
@@ -9,10 +9,11 @@ export const demoAccounts=[
   {login:"customer",password:"Customer123!",role:"CUSTOMER",name:"Demo xaridor"},
   {login:"courier",password:"Courier123!",role:"CUSTOMER",name:"Demo kuryer"},
 ];
-export async function provisionDemoAccounts(db) {
-  if(!["development","test"].includes(process.env.NODE_ENV)||process.env.DEMO_AUTH_ENABLED!=="true")throw Error("Demo login requires an enabled development/test environment");
+export async function provisionDemoAccounts(db, { render = false } = {}) {
+  const renderAllowed = render && process.env.NODE_ENV === "production" && process.env.RENDER === "true" && process.env.RENDER_EXTERNAL_HOSTNAME === "rubashka-bazaar.onrender.com" && process.env.RENDER_PASSWORD_AUTH === "true";
+  if(!renderAllowed && (!["development","test"].includes(process.env.NODE_ENV)||process.env.DEMO_AUTH_ENABLED!=="true"))throw Error("Demo login requires an enabled development/test environment");
   const {rows:[database]}=await db.query("SELECT current_database() name");
-  if(!/^libos_(dev|test)(_|$)/.test(database.name))throw Error("Demo accounts require a dedicated libos_dev/libos_test database");
+  if(!renderAllowed && !/^libos_(dev|test)(_|$)/.test(database.name))throw Error("Demo accounts require a dedicated libos_dev/libos_test database");
   await db.query("BEGIN");
   try {
     await db.query("SELECT pg_advisory_xact_lock(417307)");
@@ -24,7 +25,7 @@ export async function provisionDemoAccounts(db) {
         AND NOT EXISTS(SELECT 1 FROM user_roles other WHERE other.user_id=u.id AND other.role_id<>ur.role_id)
         AND ($1<>'SELLER' OR EXISTS(SELECT 1 FROM store_members m JOIN stores s ON s.id=m.store_id WHERE m.user_id=u.id AND s.status='ACTIVE'))
         ORDER BY u.created_at,u.id LIMIT 1`,[account.role]);
-      let user=account.login==="courier"?null:existing;
+      let user=renderAllowed || account.login==="courier"?null:existing;
       if(!user) {
         const phone="+99800000090"+index;
         const {rows:[created]}=await db.query("INSERT INTO users(phone,display_name) VALUES($1,$2) ON CONFLICT(phone) DO NOTHING RETURNING id",[phone,account.name]);

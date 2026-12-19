@@ -10,5 +10,7 @@ COPY package*.json ./
 RUN npm ci --omit=dev
 COPY --from=builder /app/build ./build
 COPY database ./database
+COPY scripts/demo-accounts.mjs ./scripts/demo-accounts.mjs
+ENV RENDER_PASSWORD_AUTH=true
 USER node
-CMD ["sh","-c","node database/migrate.mjs && node database/render-catalog.mjs && exec node build/apps/api/server.js"]
+CMD ["sh","-c","node database/migrate.mjs && node database/render-catalog.mjs && node database/render-accounts.mjs && exec node build/apps/api/server.js"]
