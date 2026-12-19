@@ -11,4 +11,4 @@ RUN npm ci --omit=dev
 COPY --from=builder /app/build ./build
 COPY database ./database
 USER node
-CMD ["sh","-c","node database/migrate.mjs && exec node build/apps/api/server.js"]
+CMD ["sh","-c","node database/migrate.mjs && node database/render-catalog.mjs && exec node build/apps/api/server.js"]

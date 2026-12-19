@@ -167,5 +167,12 @@ export async function productImage(b: Body) {
 }
 export async function getImage(key: string) {
   check(/^[0-9a-f-]{36}(-thumb)?\.webp$/.test(key), 404, "MISSING_IMAGE");
+  const bundled = /^72620000-0000-4000-8001-0000000000(0[1-9]|1[0-6])(-thumb)?\.webp$/.exec(key);
+  if (bundled) {
+    const number = Number(bundled[1]);
+    const filename = number > 8 ? (number - 8) + "-flat.webp" : number + ".webp";
+    const bytes = await readFile(new URL("../web/images/" + filename, import.meta.url));
+    return bundled[2] ? sharp(bytes).resize({ width: 400, withoutEnlargement: true }).webp({ quality: 75 }).toBuffer() : bytes;
+  }
   return storage.get("public", key);
 }
