@@ -1,0 +1,9 @@
+flowchart LR
+  QueryImage --> Browser4x4RGB
+  Browser4x4RGB --> AuthenticatedSearch
+  CatalogImage --> Sharp4x4RGB
+  Sharp4x4RGB --> ProductImageFeatures
+  ProductImageFeatures --> PublishedProducts
+  PublishedProducts --> SquaredColorDistance
+  AuthenticatedSearch --> SquaredColorDistance
+  SquaredColorDistance --> Top12UniqueProducts

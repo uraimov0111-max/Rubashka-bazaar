@@ -1,0 +1,3 @@
+# Acceptance gate
+**BLOCKED**. PostgreSQL migration, authentication, seller approval, resurs izolyatsiyasi, variants, stock movements, moderation, public search, favorites va multi-store cart mahalliy testda ishladi. Natijalar STAGE_01_TEST_RESULTS.md da.
+S1-T30 uchun selfie → parametrlar → avatar → try-on oqimida haqiqiy generatsiya va vizual sifat o‘lchovi mavjud emas. Tashqi pullik generatsiyaga aniq ruxsat va tasdiqlangan test materiallari talab etiladi. Marketplace bo‘yicha jonli S3 va barcha kabinet operatsiyalari uchun brauzer qamrovi ochiq. Store profilida manzil, koordinatalar, ish vaqti, logotip va banner API orqali qo‘shilgan. Production release tasdiqlanmagan.

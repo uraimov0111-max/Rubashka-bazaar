@@ -1,0 +1,9 @@
+flowchart LR
+  Buyer -->|phone and OTP| Auth
+  Auth -->|session| DB[(PostgreSQL)]
+  Buyer -->|variant and quantity| Cart
+  Cart --> DB
+  Seller -->|store scoped updates| Inventory
+  Inventory -->|balance and movement| DB
+  Moderator -->|decision| Catalog
+  Catalog --> DB

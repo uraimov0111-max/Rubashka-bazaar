@@ -1,0 +1,8 @@
+stateDiagram-v2
+  [*] --> SUBMITTED: submit application
+  SUBMITTED --> UNDER_REVIEW
+  SUBMITTED --> APPROVED
+  UNDER_REVIEW --> APPROVED
+  SUBMITTED --> REJECTED
+  UNDER_REVIEW --> REJECTED
+  APPROVED --> ACTIVE_STORE: atomic membership and role grant

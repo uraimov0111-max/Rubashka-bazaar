@@ -1,0 +1,35 @@
+name: Verify marketplace
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: libos-ci
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 4s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install playwright-core install --with-deps chromium
+      - run: npm run verify
+        env:
+          BROWSER_CHANNEL: chromium
+          TEST_POSTGRES_URL: postgresql://postgres:libos-ci@127.0.0.1:${{ job.services.postgres.ports[5432] }}/postgres

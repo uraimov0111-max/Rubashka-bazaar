@@ -1,0 +1,6 @@
+flowchart LR
+  Browser --> Loopback[127.0.0.1 port 4180]
+  Loopback --> App[Node 24]
+  App --> DB[(PostgreSQL)]
+  Browser --> Demo[127.0.0.1 port 4173]
+  Demo --> Embedded[Bundled static assets]

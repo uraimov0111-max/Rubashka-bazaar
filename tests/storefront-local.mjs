@@ -1,0 +1,76 @@
+// Run after npm run dev. Uses only the local demo server and guest actions.
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+
+const base="http://127.0.0.1:4180/";
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||"msedge"});
+try {
+  const page=await browser.newPage({viewport:{width:1150,height:631}});
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  page.setDefaultTimeout(8000);
+  const expectFit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const invalid=await page.request.get(base+"api/v1/catalog?min=500000&max=100000");
+  assert.equal(invalid.status(),400);
+  assert.equal((await invalid.json()).error.code,"INVALID_PRICE_RANGE");
+  await page.goto(base);
+  await page.locator(".tile img").first().waitFor();
+  await expectFit();
+  const images=page.locator(".tiles").first().locator(".tile img");
+  assert.equal(new Set(await images.evaluateAll(nodes=>nodes.map(i=>i.src))).size,5);
+  await page.locator(".slides button").last().click();
+  await page.locator('.hero[data-slide="1"]').waitFor();
+  const first=page.locator(".tile").first();
+  const name=await first.locator(".name").innerText();
+  const cost=await first.locator(".cost strong").innerText();
+  await first.locator(".look").click();
+  await page.locator(".detail-price strong").waitFor();
+  assert.equal(await page.innerText(".detail-info h2"),name);
+  assert.equal(await page.innerText(".detail-price strong"),cost.replace(/dan$/,""));
+  const photo=await page.locator(".detail-image-area").boundingBox();
+  const add=await page.locator(".detail-add").boundingBox();
+  assert.ok(photo.x+photo.width<add.x&&add.y+add.height<=631&&add.height<60);
+  await page.locator(".detail-thumbnails button").last().click();
+  await page.locator(".detail-image-area button").click();
+  await page.locator(".product-zoom[open]").waitFor();
+  await page.keyboard.press("Escape");
+  await page.locator(".detail-actions button").last().click();
+  await page.locator(".fitting-stage canvas").waitFor();
+  assert.equal(await page.locator(".fitting-advanced").evaluate(n=>n.open),false);
+  await expectFit();
+  await page.setViewportSize({width:390,height:844});
+  await expectFit();
+  await page.goto(base+"#home");
+  await page.locator(".look").first().waitFor();
+  await expectFit();
+  await page.fill("#query","zzqa987654");
+  await page.press("#query","Enter");
+  await page.getByText("So‘rovingiz bo‘yicha mahsulot topilmadi. Boshqa nom bilan qidirib ko‘ring.",{exact:true}).waitFor();
+  await page.getByText("Qidiruvni tozalash",{exact:true}).click();
+  await page.locator(".look").first().waitFor();
+  await page.locator("#filters summary").click();
+  await page.fill("[name=min]","500000");
+  await page.fill("[name=max]","100000");
+  const before=page.url();
+  await page.getByText("Qo‘llash",{exact:true}).click();
+  assert.equal(page.url(),before);
+  assert.equal(await page.innerText("#rangeError"),"Minimal narx maksimal narxdan katta bo‘lishi mumkin emas.");
+  await expectFit();
+  await page.route("**/api/v1/catalog?*",async route=>{
+    await page.locator(".loading").waitFor();
+    await route.abort();
+  },{times:1});
+  await page.goto(base+"#catalog?audience=men");
+  await page.getByText("Qayta urinish",{exact:true}).click();
+  await page.locator(".look").first().waitFor();
+  await page.goto(base+"#profile");
+  await page.getByText("Kirish",{exact:true}).click();
+  assert.match(await page.innerText("#status"),/Login/);
+  await page.goto(base+"#ai");
+  await page.locator(".studio-preview").waitFor();
+  await expectFit();
+  assert.deepEqual(errors,[]);
+  console.log("PASS RUBASHKA local desktop/mobile, BUG-01 through BUG-05, fitting and login");
+} finally {
+  await browser.close();
+}

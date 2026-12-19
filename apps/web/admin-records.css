@@ -1,0 +1,94 @@
+.cabinet-admin .cabinet-panel .record-list:has(.admin-record-category,.admin-record-brand){display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;overflow:hidden;border:1px solid var(--line);border-radius:14px}
+.cabinet-admin .cabinet-panel .record-list :is(.admin-record-category,.admin-record-brand){position:relative;display:grid;grid-template-columns:minmax(6.5rem,.25fr) minmax(0,1fr) minmax(12rem,auto);align-items:center;gap:12px 18px;width:100%;padding:.7rem 1rem;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:var(--paper)}
+.cabinet-admin .cabinet-panel .record-list :is(.admin-record-category,.admin-record-brand):last-child{border-bottom:0}
+.cabinet-admin .admin-record-category>.admin-record-kind,.cabinet-admin .admin-record-brand>.admin-record-kind{color:var(--muted);font:600 .68rem/1.2 Manrope,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+.cabinet-admin .admin-record-category>.admin-record-title,.cabinet-admin .admin-record-brand>.admin-record-title{margin:0;color:var(--ink);font:650 .91rem/1.35 Manrope,system-ui,sans-serif;overflow-wrap:anywhere}
+.cabinet-admin .admin-record-actions{display:flex;align-items:center;justify-content:flex-end;gap:.6rem;min-width:0}
+.cabinet-admin .admin-record-actions>.admin-secondary{width:auto;min-width:7rem;padding:0;border:0}
+.cabinet-admin .admin-record-actions>.admin-secondary>summary{padding:.45rem .7rem;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--green);font:600 .78rem Manrope,system-ui,sans-serif;text-align:center;cursor:pointer}
+.cabinet-admin .admin-record-actions>button{grid-column:auto;justify-self:auto;padding:.45rem .7rem;border:1px solid color-mix(in srgb,var(--red) 30%,var(--line));border-radius:8px;background:transparent;color:var(--red);font:600 .78rem Manrope,system-ui,sans-serif;white-space:nowrap}
+.cabinet-admin .admin-record-actions>button:hover{background:color-mix(in srgb,var(--red) 8%,var(--paper))}
+
+.cabinet-admin .admin-record-category .admin-secondary form,.cabinet-admin .admin-record-brand .admin-secondary form{display:flex;align-items:end;gap:.5rem;margin:.45rem 0 0}
+.cabinet-admin .admin-record-category .admin-secondary label,.cabinet-admin .admin-record-brand .admin-secondary label{flex:1;min-width:0;color:var(--muted)}
+.cabinet-admin .admin-record-category .admin-secondary input,.cabinet-admin .admin-record-brand .admin-secondary input{width:100%;min-width:0;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.cabinet-admin .admin-record-category .admin-secondary button,.cabinet-admin .admin-record-brand .admin-secondary button{white-space:nowrap}
+.cabinet-admin .cabinet-panel .record-list:has(.admin-record-moderation){display:flex;flex-direction:column;align-items:stretch;gap:.55rem;width:100%}
+@media(max-width:700px){
+ .cabinet-admin .cabinet-panel .record-list :is(.admin-record-category,.admin-record-brand){grid-template-columns:minmax(0,1fr) auto;gap:.35rem .7rem;padding:.65rem .75rem}
+ .cabinet-admin .admin-record-category>.admin-record-kind,.cabinet-admin .admin-record-brand>.admin-record-kind{grid-column:1;grid-row:1}
+ .cabinet-admin .admin-record-category>.admin-record-title,.cabinet-admin .admin-record-brand>.admin-record-title{grid-column:1;grid-row:2}
+ .cabinet-admin .admin-record-actions{grid-column:2;grid-row:1/3;gap:.35rem;flex-wrap:wrap}
+
+
+
+
+
+
+}
+
+.admin-record { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.55rem 1rem; min-width:0; padding:.8rem 1rem; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:.35rem; box-shadow:0 2px 8px color-mix(in srgb,var(--ink) 5%,transparent); }
+.admin-record > .admin-record-meta { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:.75rem; color:var(--muted); font:500 .75rem Manrope,system-ui,sans-serif; }
+.admin-record h3 { min-width:0; margin:.05rem 0; color:var(--ink); font:650 .94rem/1.35 Manrope,system-ui,sans-serif; overflow-wrap:anywhere; }
+.admin-record p { grid-column:1/-1; margin:0; color:var(--muted); font:400 .8rem/1.45 Manrope,system-ui,sans-serif; overflow-wrap:anywhere; }
+.admin-record > button { grid-column:1/-1; justify-self:start; max-width:100%; padding:.48rem .8rem; border:1px solid var(--green); border-radius:.3rem; background:var(--green); color:var(--paper); font:600 .78rem Manrope,system-ui,sans-serif; }
+.admin-record > button:hover { background:var(--mint); color:var(--ink); }
+.admin-record .admin-primary-action { background:var(--green); color:var(--paper); }
+.admin-status { display:inline-flex; align-items:center; width:max-content; max-width:100%; padding:.22rem .55rem; border:1px solid var(--line); border-radius:999px; background:var(--mint); color:var(--green); font:650 .68rem Manrope,system-ui,sans-serif; line-height:1.25; }
+.admin-record-meta time { color:var(--muted); }
+.admin-secondary { grid-column:1/-1; width:100%; border-top:1px solid var(--line); padding-top:.55rem; }
+.admin-secondary summary { width:max-content; max-width:100%; color:var(--green); cursor:pointer; font:600 .78rem Manrope,system-ui,sans-serif; }
+.admin-secondary form { display:grid; gap:.55rem; margin:.65rem 0 0; padding:.75rem; border:1px solid var(--line); background:var(--paper); }
+.admin-secondary label { color:var(--muted); font:500 .76rem Manrope,system-ui,sans-serif; }
+.admin-secondary input,.admin-secondary textarea { width:100%; min-width:0; border:1px solid var(--line); border-radius:.25rem; background:var(--paper); color:var(--ink); font:400 .85rem Manrope,system-ui,sans-serif; }
+.admin-secondary button { justify-self:start; padding:.45rem .75rem; border:1px solid var(--green); border-radius:.25rem; background:var(--green); color:var(--paper); font:600 .78rem Manrope,system-ui,sans-serif; }
+.admin-record-order > strong { justify-self:start; color:var(--ink); font:650 .95rem Manrope,system-ui,sans-serif; }
+.admin-record:focus-within { outline:2px solid var(--green); outline-offset:2px; }
+.cabinet-panel .record-list:has(.admin-record-users,.admin-record-stores,.admin-record-order){display:flex;flex-direction:column;gap:0;align-items:stretch;overflow:hidden;border:1px solid var(--line);border-radius:15px}
+.cabinet-panel .record-list :is(.admin-record-users,.admin-record-stores,.admin-record-order){display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr) minmax(120px,auto);gap:14px;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none}
+.cabinet-panel :is(.admin-record-users,.admin-record-stores,.admin-record-order)>*{grid-column:auto;min-width:0}
+.cabinet-panel :is(.admin-record-users,.admin-record-stores,.admin-record-order)>.admin-record-meta{order:2;gap:6px;flex-wrap:wrap}
+.cabinet-panel :is(.admin-record-users,.admin-record-stores,.admin-record-order)>button{order:3;justify-self:end;border-radius:9px}
+.cabinet-panel .admin-record-users>button.danger,.cabinet-panel button.danger{background:transparent;color:var(--red);border:1px solid color-mix(in srgb,var(--red) 28%,transparent)}
+.cabinet-panel button.danger:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
+@media(max-width:960px){
+ .cabinet-panel .record-list :is(.admin-record-users,.admin-record-stores,.admin-record-order){grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+ .cabinet-panel :is(.admin-record-users,.admin-record-stores,.admin-record-order)>.admin-record-meta{grid-column:2;grid-row:1}
+ .cabinet-panel :is(.admin-record-users,.admin-record-stores,.admin-record-order)>.admin-record-meta time{display:none}
+ .cabinet-panel :is(.admin-record-users,.admin-record-stores,.admin-record-order)>button{grid-column:2;grid-row:2;font-size:12px;min-height:36px}
+}
+@media(max-width:600px) {
+ .admin-record { grid-template-columns:minmax(0,1fr); padding:.75rem; }
+ .admin-record > .admin-record-meta { gap:.5rem; flex-wrap:wrap; }
+ .admin-record > button { justify-self:stretch; }
+}
+
+.cabinet-admin .admin-record-actions details.admin-secondary{border:none;padding:0;width:auto}
+.cabinet-admin .admin-record-actions details.admin-secondary summary{color:var(--green)}
+.cabinet-admin .admin-record-actions details[open]{position:static;max-width:100%}
+.cabinet-admin .cabinet-panel .record-list :is(.admin-record-category,.admin-record-brand):has([open]){grid-template-columns:minmax(0,1fr)}
+.cabinet-admin .cabinet-panel .record-list :is(.admin-record-category,.admin-record-brand):has([open])>*{grid-column:1;grid-row:auto}
+.cabinet-admin .admin-record-actions:has([open]){align-items:start;justify-content:start;flex-wrap:wrap}
+.cabinet-admin .admin-record-actions details[open]{flex:1 1 320px}
+.cabinet-admin .admin-record-actions:has([open])>button{display:none}
+.cabinet-admin .admin-record-actions details[open] label{flex:1 1 160px}
+.cabinet-admin .cabinet-panel .record-list .admin-record-moderation{display:grid;grid-template-columns:minmax(0,1fr) 145px 135px;gap:5px 14px;align-items:center;padding:14px 18px;border-radius:13px}
+.cabinet-admin .admin-record-moderation>.admin-record-meta{grid-area:1/1;justify-content:start}
+.cabinet-admin .admin-record-moderation>h3{grid-area:2/1;font-size:15px}
+.cabinet-admin .admin-record-moderation>p{grid-area:3/1}
+.cabinet-admin .admin-record-moderation>button{grid-area:1/2/4/3;justify-self:stretch}
+.cabinet-admin .admin-record-moderation>.admin-secondary{grid-area:1/3/4/4;padding:0;border:0}
+.cabinet-admin .admin-record-moderation>.admin-secondary[open]{grid-area:4/1/5/-1}
+.cabinet-admin .admin-record-moderation>.admin-secondary summary{width:100%;text-align:center}
+@media(max-width:750px){
+ .cabinet-admin .cabinet-panel .record-list .admin-record-moderation{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}
+ .cabinet-admin .admin-record-moderation>:is(.admin-record-meta,h3,p){grid-column:1/-1}
+ .cabinet-admin .admin-record-moderation>button{grid-area:4/1/5/2}
+ .cabinet-admin .admin-record-moderation>.admin-secondary{grid-area:4/2/5/3}
+ .cabinet-admin .admin-record-moderation>.admin-secondary[open]{grid-area:5/1/6/-1}
+ .cabinet-admin .admin-record-actions details[open] label{flex-basis:100%}
+}
+@media(max-width:480px){
+ .cabinet-admin .cabinet-panel .record-list :is(.admin-record-category,.admin-record-brand){grid-template-columns:minmax(0,1fr)}
+ .cabinet-admin .admin-record-actions{grid-column:1;grid-row:3;justify-content:start;gap:10px}
+}

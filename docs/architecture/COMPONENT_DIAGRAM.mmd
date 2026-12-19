@@ -1,0 +1,10 @@
+flowchart LR
+  Web[Customer / seller / admin] --> API[Node HTTP]
+  API --> Auth[Auth and MFA]
+  API --> Catalog
+  API --> Marketplace
+  Catalog --> DB[(PostgreSQL)]
+  Marketplace --> DB
+  Auth --> DB
+  Legacy[Offline demo] --> Worker[Legacy Fetch Worker]
+  Marketplace -. planned .-> AI[AI worker]

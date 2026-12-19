@@ -1,0 +1,54 @@
+/* Editorial styling for the AI studio; scoped to its page and own classes. */
+body[data-page="ai"] #content.studio-content {
+  width: min(100% - 2rem, 74rem); margin: 2rem auto 5rem; display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 1.25rem;
+  color: var(--ink); background:transparent;
+}
+body[data-page="ai"] #content.studio-content > form,
+body[data-page="ai"] #content.studio-content > section,
+body[data-page="ai"] #content.studio-content > article { min-width: 0; }
+body[data-page="ai"] #content.studio-content > form:first-child { grid-column: 1/-1; }
+body[data-page="ai"] .studio-card {
+  box-sizing: border-box; display: grid; gap: 1rem; padding: clamp(1.25rem,4vw,2.5rem);
+  border: 1px solid var(--line); border-radius: 1.15rem; background: var(--paper);
+  box-shadow: 0 14px 45px #30271b0c;
+}
+body[data-page="ai"] .studio-card h2 {
+  margin: 0; font-family: Georgia,"Times New Roman",serif; font-size: clamp(1.55rem,3vw,2.2rem);
+  font-weight: 500; letter-spacing: -.035em; color: var(--ink);
+}
+body[data-page="ai"] .studio-card label { display: grid; gap: .6rem; font-size: .9rem; font-weight: 600; }
+body[data-page="ai"] .studio-card textarea,
+body[data-page="ai"] .studio-card input[type="file"] {
+  box-sizing: border-box; width: 100%; border: 1px solid var(--line); border-radius: .6rem;
+  padding: .85rem; background: var(--bg); color: var(--ink); font: inherit;
+}
+body[data-page="ai"] .studio-card textarea { min-height: 9rem; resize: vertical; line-height: 1.55; }
+body[data-page="ai"] .studio-card p { margin: 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+body[data-page="ai"] .studio-card button {
+  min-height: 3rem; border: 0; border-radius: 999px; padding: .7rem 1.4rem;
+  background: var(--primary); color: white; font: inherit; font-weight: 650; cursor: pointer;
+}
+body[data-page="ai"] .studio-card button:hover { background: #183a2c; }
+body[data-page="ai"] .studio-card button:focus-visible,
+body[data-page="ai"] .studio-card textarea:focus-visible { outline: 3px solid #a13e2680; outline-offset: 2px; }
+body[data-page="ai"] .studio-answer {
+  grid-column: 1/-1; border-left: 3px solid var(--primary); border-radius: 0 .75rem .75rem 0;
+  padding: 1rem 1.25rem; background: var(--bg); line-height: 1.7;
+}
+body[data-page="ai"] .studio-answer p { margin: .35rem 0; }
+body[data-page="ai"] .studio-content > section { display: grid; gap: .75rem; }
+@media(max-width:700px) {
+  body[data-page="ai"] #content.studio-content { width: min(100% - 1.25rem,38rem); margin: 1rem auto 3rem; grid-template-columns: 1fr; gap: .8rem; }
+  body[data-page="ai"] #content.studio-content > form:first-child,
+  body[data-page="ai"] .studio-answer { grid-column: 1; }
+}
+
+body[data-page=ai] .studio-card h2{font:800 24px/1.2 Manrope,Arial,sans-serif}
+body[data-page=ai] .studio-card a{background:var(--mint);color:var(--green);padding:14px;text-align:center;border-radius:14px;font-weight:700}
+body[data-page=ai] .studio-preview{background:linear-gradient(90deg,#20160de6,#20160db8),url(/images/hero.webp) 72% center/cover #20160d}
+body[data-page=ai] .studio-preview :is(h2,p){color:#fff}
+body[data-page=ai] .studio-preview button{background:white;color:var(--green);justify-self:start}
+body[data-page=ai] .studio-content>section{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));order:3}
+body[data-page=ai] .studio-content>section:empty{display:none}
+body[data-page=ai] .studio-advisor{grid-column:1/-1}

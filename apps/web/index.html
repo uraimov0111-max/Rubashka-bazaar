@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="uz">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>RUBASHKA</title
+  ><link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/fitting.css" />
+  <link rel="stylesheet" href="/purchase.css" />
+  <link rel="stylesheet" href="/studio.css" />
+  <link rel="icon" href="/images/mark.webp" />
+  <link rel="stylesheet" href="/cabinets.css" />
+  <link rel="stylesheet" href="/admin-records.css" />
+  <link rel="stylesheet" href="/seller-records.css" />
+  <link rel="stylesheet" data-product-detail-style="true" href="/detail.css" />
+  <link rel="stylesheet" href="/night.css" />
+  <link rel="stylesheet" href="/analytics.css" />
+  <header>
+    <div class="mast">
+      <a class="logo" href="/"><img class="brand-symbol" src="/images/mark.webp" alt=""><span class="brand-name" translate="no">RUBASHKA<small>Libos Bazaar</small></span></a>
+      <a class="place" href="/#stores" data-icon="pin">Andijon</a>
+      <form id="search" role="search">
+        <button aria-label="Qidirish" data-icon="search"></button>
+        <input type="search" id="query" placeholder="Mahsulotlarni qidirish" aria-label="Qidirish"/>
+        <button type="button" id="visual-search" title="Surat orqali qidirish" aria-label="Surat orqali qidirish" data-icon="camera"></button>
+      </form>
+      <a href="/#favorites" data-icon="heart" aria-label="Sevimlilar"><span>Sevimlilar</span></a>
+      <a href="/#cart" data-icon="bag" aria-label="Savat">Savat</a>
+      <a href="/#profile" data-icon="user">Profil</a>
+    </div>
+    <nav class="departments">
+      <a href="/#catalog" data-icon="grid">Katalog</a>
+      <a href="/#catalog?audience=women">Ayollar</a>
+      <a href="/#catalog?audience=men">Erkaklar</a>
+      <a href="/#catalog?audience=kids">Bolalar</a>
+      <a href="/#catalog?sort=new">Yangiliklar</a>
+      <a href="/#catalog?discount=true" class="sale">Chegirmalar</a>
+      <a href="/#stores">Do‘konlar</a>
+      <a href="/#ai" data-icon="sparkles">RUBASHKA AI</a>
+      <a href="/#fitting" data-icon="shirt">Virtual kiyib ko‘rish</a>
+    </nav>
+  </header>
+  <main>
+    <h1 id="title"></h1>
+    <section id="filters" hidden>
+      <select id="sort" aria-label="Saralash">
+        <option value="">Tavsiya etilgan</option><option value="new">Eng yangi</option>
+        <option value="relevance">Qidiruvga moslik</option>
+        <option value="cheap">Arzon narx</option>
+        <option value="expensive">Qimmat narx</option>
+      </select>
+      <details>
+        <summary>Filtrlar</summary>
+        <form id="catalogFilters">
+          <label>Brend<input name="brand" /></label
+          ><label>Hudud<input name="region" /></label
+          ><label>Rang<input name="color" /></label
+          ><label>O‘lcham<input name="size" /></label
+          ><label>Minimal narx<input name="min" type="number" min="0" /></label
+          ><label>Maksimal narx<input name="max" type="number" min="0" /></label
+          ><label
+            ><input type="checkbox" name="available" value="true" />
+            Mavjud</label
+          ><label
+            ><input type="checkbox" name="discount" value="true" />
+            Chegirmada</label
+          ><span role="alert" id="rangeError"></span><button>Qo‘llash</button>
+        </form>
+      </details><a href="/#catalog" id="reset">Filtrlarni tozalash</a>
+    </section>
+    <p role="status" id="status"></p>
+    <section id="content"></section>
+  </main>
+  <nav class="mobile">
+    <a href="/#home" data-icon="home">Asosiy</a><a href="/#catalog" data-icon="grid">Katalog</a>
+    <a href="/#ai" data-icon="sparkles">RUBASHKA AI</a><a href="/#cart" aria-label="Savat" data-icon="bag">Savat</a>
+    <a href="/#profile" data-icon="user">Profil</a>
+  </nav>
+  <script type="module" src="/app.js"></script>
+</html>

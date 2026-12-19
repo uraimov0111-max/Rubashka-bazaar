@@ -1,0 +1,29 @@
+databases:
+  - name: rubashka-bazaar-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "18"
+    ipAllowList: []
+
+services:
+  - type: web
+    name: rubashka-bazaar
+    runtime: docker
+    region: frankfurt
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: rubashka-bazaar-db
+          property: connectionString
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: NODE_ENV
+        value: production
+      - key: BIND_HOST
+        value: 0.0.0.0
+      - key: MEDIA_DRIVER
+        value: s3
+      - key: OTP_PROVIDER
+        value: webhook

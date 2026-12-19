@@ -1,0 +1,71 @@
+erDiagram
+  users {
+    uuid id PK
+  }
+  roles {
+    uuid id PK
+  }
+  permissions {
+    uuid id PK
+  }
+  users ||--o{ user_roles : references
+  roles ||--o{ user_roles : references
+  roles ||--o{ role_permissions : references
+  permissions ||--o{ role_permissions : references
+  users ||--o{ auth_identities : references
+  users ||--o{ user_sessions : references
+  users ||--o{ addresses : references
+  otp_challenges {
+    uuid id PK
+  }
+  users ||--o{ seller_applications : references
+  seller_applications ||--o{ stores : references
+  stores ||--o{ store_members : references
+  users ||--o{ store_members : references
+  stores ||--o{ store_locations : references
+  stores ||--o{ store_settings : references
+  categories {
+    uuid id PK
+  }
+  brands {
+    uuid id PK
+  }
+  stores ||--o{ products : references
+  categories ||--o{ products : references
+  brands ||--o{ products : references
+  products ||--o{ product_variants : references
+  products ||--o{ product_images : references
+  product_variants ||--o{ variant_images : references
+  products ||--o{ product_attributes : references
+  products ||--o{ size_charts : references
+  size_charts ||--o{ size_chart_rows : references
+  product_variants ||--o{ inventory : references
+  store_locations ||--o{ inventory : references
+  inventory ||--o{ inventory_movements : references
+  users ||--o{ favorites : references
+  products ||--o{ favorites : references
+  users ||--o{ carts : references
+  carts ||--o{ cart_items : references
+  product_variants ||--o{ cart_items : references
+  products ||--o{ moderation_logs : references
+  users ||--o{ moderation_logs : references
+  users ||--o{ audit_logs : references
+  users ||--o{ notifications : references
+  system_settings {
+    uuid id PK
+  }
+  outbox_events {
+    uuid id PK
+  }
+  users ||--o{ idempotency_keys : references
+  feature_flags {
+    uuid id PK
+  }
+
+  %% Stage 2+ planned only
+  FUTURE_ORDER ||--|{ FUTURE_ORDER_LINE : contains
+  FUTURE_ORDER ||--o{ FUTURE_PAYMENT : settles
+  FUTURE_ORDER_LINE ||--o{ FUTURE_RESERVATION : allocates
+  users ||--o{ FUTURE_AI_JOB : requests
+
+  user_sessions ||--o{ refresh_token_history : rotates

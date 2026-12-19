@@ -1,0 +1,4 @@
+# Qarorlar
+Legacy Worker demo regressiyasi uchun saqlanadi. Yangi modullar yagona PostgreSQL transaction chegarasidan foydalanadi. Do‘konlararo bog‘lanishlar composite FK bilan himoyalanadi. Ombor o‘zgarishlari va harakat tarixi atomik bo‘lishi kerak. AI worker keyingi bosqichda alohida deploy qilinadi. To‘lov va band qilish Stage 2 ga tegishli.
+
+The current frontend uses DOM nodes and CSS without a client framework. Reusing the browser platform keeps the new UI deliverable with the offline Node launcher. The API uses strict TypeScript, PostgreSQL SQL migrations and node-postgres. A Node HTTP process serves UI and API under one origin. Keeping the working Fetch worker separately avoids breaking its API contracts. Redis and MinIO are optional Compose profiles. The future AI worker has a typed provider boundary and no runtime service in this stage.

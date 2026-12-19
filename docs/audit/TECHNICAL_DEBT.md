@@ -1,0 +1,2 @@
+# Texnik qarz
+Frontend dist papkasida qo‘lda saqlanadi. HTML satrlari ichiga hozir statik qiymatlar joylanadi. DBdan foydalanuvchi matnlarini chiqarishda xavfsiz DOM rendering talab qilinadi. Umumiy kirish kodi, foydalanuvchi kvotasining yo‘qligi va JPEG prefiksini tekshirish ommaviy generatsiya uchun yetarli emas. localStorage write xatolari yashiriladi. Brauzer regressiyasi, tenant tekshiruvi va haqiqiy avatar pipeline baseline tarkibida yo‘q.

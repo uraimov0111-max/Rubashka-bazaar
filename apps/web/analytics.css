@@ -1,0 +1,69 @@
+.overview,.report-body{display:grid;gap:16px;min-width:0}
+.report-filter,.report-periods,.report-date,.report-range,.plot-head,.report-legend>div,.report-summary button,.report-quick button{display:flex;align-items:center}
+.report-filter,.plot-head{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.report-date,.report-periods{background:var(--paper);border:1px solid var(--line);padding:4px;gap:3px;border-radius:14px}
+.cabinet-panel .overview button{background:transparent;color:var(--muted);border:0;min-height:36px;font-weight:700;border-radius:10px}
+.cabinet-panel .overview button:hover{background:var(--mint);color:var(--ink)}
+.cabinet-panel .report-periods button[aria-pressed=true]{background:var(--primary);color:white}
+.report-date button:first-child svg{transform:rotate(180deg)}
+.cabinet-panel .report-date button{padding:6px 9px}
+.cabinet-panel .report-date input{padding:4px;width:139px;min-height:36px;border:0;border-radius:8px;font-weight:650;cursor:pointer}
+.report-date .symbol{width:17px}
+.report-range{font-size:13px;gap:12px;color:var(--muted)}
+.report-range strong{color:var(--ink)}
+.report-cards,.report-quick,.report-summary,.report-graphs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.overview .report-card,.report-box,.report-quick button,.report-summary{min-width:0;border-radius:16px;background:var(--paper);border:1px solid var(--line);box-shadow:0 3px 14px #132e4307;overflow:hidden}
+.overview .report-card{padding:0;display:flex}
+.cabinet-panel .report-card button{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;text-align:left;align-items:center;padding:16px;gap:10px;border:2px solid transparent;line-height:1.35;border-radius:15px}
+.cabinet-panel .report-card button[aria-pressed=true]{border-color:var(--accent);color:var(--ink);background:color-mix(in srgb,var(--accent) 7%,var(--paper))}
+.report-card svg{grid-column:2;grid-row:1/3;width:40px;height:40px;padding:10px;background:color-mix(in srgb,var(--accent) 13%,var(--paper));color:var(--accent);border-radius:12px}
+.report-card strong{font-size:30px;letter-spacing:-.04em;color:var(--ink);align-self:end}
+.report-graphs{grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);align-items:start}
+.report-box{padding:20px;--rest:#9fb6c8}
+.report-body h3{font-size:17px;letter-spacing:-.025em}
+.plot-head output{color:var(--muted);font-size:12px}
+.trend{height:170px;position:relative;margin:26px 10px 35px 40px}
+.guide{position:absolute;left:-40px;width:calc(100% + 40px);display:flex;align-items:center;gap:6px;transform:translateY(50%);font-size:11px;color:var(--muted)}
+.guide:after{content:"";position:absolute;left:40px;right:0;border-top:1px dashed var(--line)}
+.bars{position:absolute;inset:0;display:flex}
+.bar-slot{position:relative;display:flex;flex:1;justify-content:center;align-items:end;cursor:crosshair;border-radius:5px}
+.bar-slot:hover{background:var(--mint)}
+.bar-slot i{display:block;width:74%;max-width:34px;background:linear-gradient(to top,color-mix(in srgb,var(--accent) 62%,var(--paper)),var(--accent));border-radius:5px 5px 0 0}
+.bar-slot small{position:absolute;top:calc(100% + 6px);font-size:11px;color:var(--muted)}
+.no-activity{position:absolute;top:40%;width:100%;text-align:center;background:var(--paper);color:var(--muted);font-size:13px;padding:7px;pointer-events:none}
+.report-box details summary{padding:0;min-height:auto;border:0;background:transparent;font-size:12px}
+.report-box table{width:100%;text-align:left;border-collapse:collapse;font-size:13px}
+.report-box :is(td,th){padding:6px;border-bottom:1px solid var(--line)}
+.report-box :is(td,th):last-child{text-align:right}
+.donut{display:grid;place-items:center;width:140px;height:140px;border-radius:50%;margin:15px auto}
+.donut>div{display:grid;text-align:center;place-content:center;background:var(--paper);width:104px;height:104px;border-radius:50%;line-height:1.2}
+.donut strong{font-size:26px}
+.donut small{font-size:11px;color:var(--muted)}
+.report-legend{display:grid;gap:6px}
+.report-legend>div{gap:9px;font-size:13px}
+.report-legend i{width:9px;height:9px;border-radius:50%}
+.report-legend b,.report-summary strong,.report-quick strong{margin-left:auto;color:var(--ink)}
+.cabinet-panel .report-quick button{background:var(--paper);border:1px solid var(--line);color:var(--ink);gap:10px;padding:15px;text-align:left;border-radius:14px}
+.report-quick button>span{display:grid;gap:5px;overflow-wrap:anywhere}
+.report-quick small{font-size:11px;color:var(--muted);font-weight:500}
+.report-quick svg,.report-summary svg{width:17px;color:var(--green)}
+.report-quick strong{font-size:17px}
+.report-summary{padding:6px;gap:0}
+.report-summary button{gap:7px;text-align:left}
+.overview button:focus-visible{outline-offset:-3px}
+@media(max-width:1350px){.report-quick,.report-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.report-card svg{width:32px;height:32px;padding:7px}.cabinet-panel .report-card button{padding:12px;gap:6px;font-size:12px}}
+@media(max-width:1060px){.report-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.report-graphs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+ .report-periods,.report-date{width:100%;justify-content:space-between}
+ .cabinet-panel .report-periods button,.cabinet-panel .report-date button{padding:7px;font-size:12px}
+ .report-quick,.report-summary{grid-template-columns:minmax(0,1fr)}
+ .report-cards{gap:9px}.report-card svg{width:26px;height:26px;padding:4px}
+ .report-box{padding:14px}.report-card strong{font-size:24px}
+ .trend{height:145px}.report-range{font-size:11px}.report-card span{overflow-wrap:anywhere}
+ .report-date input{max-width:45%}
+}
+@media(max-width:370px){.report-card svg{display:none}.cabinet-panel .report-card button{grid-template-columns:minmax(0,1fr)}.cabinet-panel .report-periods button{padding:5px;font-size:11px}}
+
+.calendar-field{position:relative;display:grid;place-items:center;min-height:36px;font-weight:650;min-width:100px}
+.cabinet-panel .report-date .calendar-field input{position:absolute;inset:0;opacity:0;width:100%;max-width:none;height:100%}
+.calendar-field:focus-within{outline:2px solid var(--green);border-radius:8px}

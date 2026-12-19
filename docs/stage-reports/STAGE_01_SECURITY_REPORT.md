@@ -1,0 +1,8 @@
+# Stage 1 xavfsizlik tekshiruvi
+SQL biznes qiymatlari parametrlar orqali uzatiladi. Seller endpointlari rol va faol store_members yozuvini tekshiradi. Mahsulot va ombor mutatsiyalarida obyekt ham shu store_id bo‘yicha tekshiriladi. PostgreSQL composite FK ikkinchi himoya qatlamidir.
+S1-T05 parametrlar kombinatsiyasida begona mahsulotni arxivlash, o‘zgartirish, variant qo‘shish, media, moderatsiyaga topshirish, inventar va boshqa do‘kon boshqaruv yo‘llarini rad etdi. S1-T22 noto‘g‘ri rasm baytlarini rad etdi; litsenziyali demo JPEG qabul qilindi. S1-T26 MFA oldidan admin statistikasini rad etdi va TOTP tasdiqlangach ochdi.
+Node API request ID beradi, umumiy xatolarni qaytaradi, so‘rov tanasini cheklaydi va bir daqiqada IP bo‘yicha limit qo‘yadi. Tasvirni dekodlash va WebP qayta kodlash metadata olib tashlaydi. Private zona uchun public marshrut mavjud emas. S3-compatible adapter real bucket bilan sinovdan o‘tmagan. Mahsulot holati o‘zgarsa DB orqali media o‘qish qayta tekshiriladi. Object storage bucketlari public ACL bilan ochilmasligi kerak.
+npm audit va npm audit --omit=dev hisobotlarida 0 ta ma’lum paket zaifligi. Ishchi manbalarda PEM private key, AWS access key va Telegram bot token formatlari bo‘yicha rg qidiruvi natija bermadi. Lokal maxfiy konfiguratsiya scan va versiyalashdan tashqarida. Bu cheklangan tekshiruv.
+Ochiq ishlar: S3 lifecycle/orphan cleanup, production SMS provider, ko‘p instansiyali limitlar, production TLS/secret management va tashqi xavfsizlik tekshiruvi. Development OTP javobini internetga ochish mumkin emas.
+
+Refresh replay uchun alohida migration qo‘shildi. Eski digest qayta ishlatilganda unga tegishli sessiya bekor qilinadi. Keyingi access va refresh urinishlari rad etiladi.
